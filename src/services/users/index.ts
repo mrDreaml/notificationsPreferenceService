@@ -11,9 +11,9 @@ export const getUserPreferences = () => {
             { "notificationType": "transactions", "channel": "push", "enabled": true },
             { "notificationType": "transactional_email", "channel": "telegram", "enabled": false },
         ]
-    }
-}
+    };
+};
 
 export const updateUserPreferences = () => {
     return true;
-}
+};
