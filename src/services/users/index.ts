@@ -20,7 +20,6 @@ type UpdateUserPreferencesParams = {
         quietHours: {
             startTime: string;
             endTime: string;
-            GMT_offset: number;
         };
     };
 };

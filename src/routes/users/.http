@@ -8,8 +8,7 @@ Content-Type: application/json
 {
     "quietHours": {
         "startTime": "22:00:00",
-        "endTime": "08:00:00",
-        "GMT_offset": 3
+        "endTime": "08:00:00"
     },
     "notifications": [
         { "notificationType": "transactional_email", "channelType": "email", "allowed": false },

@@ -57,6 +57,5 @@ INSERT INTO global_notification_policies (notification_type, channel_type, regio
 CREATE TABLE quiet_hours (
     user_id UUID PRIMARY KEY,
     start_time TIME NOT NULL,
-    end_time TIME NOT NULL,
-    GMT_offset INTEGER NOT NULL
+    end_time TIME NOT NULL
 );

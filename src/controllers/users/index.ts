@@ -3,7 +3,7 @@ import * as usersService from '../../services/users/index.ts';
 import type { UUID } from 'crypto';
 
 export const getUserPreferences = async (req: Request, res: Response) => {
-    const userId = req.params.id as UUID; // TODO: add validation
+    const userId = req.params.id as UUID;
     const userPreferences = await usersService.getUserPreferences(userId);
 
     res.json(userPreferences);

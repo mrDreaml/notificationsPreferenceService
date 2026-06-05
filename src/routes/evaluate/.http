@@ -2,9 +2,9 @@ POST http://localhost:3000/evaluate
 Content-Type: application/json
 
 {
-     "userId": "user-1",
+     "userId": "123e4567-e89b-12d3-a456-426614174000",
      "notificationType": "marketing_email",
-     "channel": "email",
-     "region": "EU",
-     "datetime": "2026-05-21T21:30:00Z"
+     "channelType": "push",
+     "regionType": "RU",
+     "datetime": "2026-05-21T07:30:00Z"
    }

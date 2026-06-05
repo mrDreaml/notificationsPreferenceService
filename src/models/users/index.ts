@@ -59,18 +59,17 @@ type SetQuietHoursParams = {
     quietHours: {
         startTime: string;
         endTime: string;
-        GMT_offset: number;
     };
 };
 
 export const setQuietHours = async ({
     userId,
-    quietHours: { startTime, endTime, GMT_offset }
+    quietHours: { startTime, endTime }
 }: SetQuietHoursParams) => {
     const sql = `
-        INSERT INTO quiet_hours (user_id, start_time, end_time, GMT_offset)
-        VALUES ($1, $2, $3, $4)
+        INSERT INTO quiet_hours (user_id, start_time, end_time)
+        VALUES ($1, $2, $3)
         ON CONFLICT (user_id)
-        DO UPDATE SET start_time = EXCLUDED.start_time, end_time = EXCLUDED.end_time, GMT_offset = EXCLUDED.GMT_offset`;
-    await pool.query(sql, [userId, startTime, endTime, GMT_offset]);
+        DO UPDATE SET start_time = EXCLUDED.start_time, end_time = EXCLUDED.end_time`;
+    await pool.query(sql, [userId, startTime, endTime]);
 };
