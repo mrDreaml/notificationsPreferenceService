@@ -12,7 +12,7 @@ Content-Type: application/json
     },
     "notifications": [
         { "notificationType": "transactional_email", "channelType": "email", "allowed": false },
-        { "notificationType": "marketing_email", "channelType": "email", "allowed": false },
+        { "notificationType": "marketing_email", "channelType": "email", "allowed": true },
         { "notificationType": "transactions", "channelType": "push", "allowed": false },
         { "notificationType": "transactional_email", "channelType": "telegram", "allowed": true }
     ]
