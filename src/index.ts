@@ -1,12 +1,13 @@
-import { createServer } from 'node:http';
+import express from 'express';
+import registerRoutes from './routes/index.ts';
 
+const app = express();
 const port = Number(process.env.PORT ?? 3000);
 
-const server = createServer((_req, res) => {
-  res.writeHead(200, { 'Content-Type': 'application/json' });
-  res.end(JSON.stringify({ status: 'ok', service: 'notification-preferences-service' }));
-});
+app.use(express.json());
 
-server.listen(port, '0.0.0.0', () => {
+app.listen(port, '0.0.0.0', () => {
   console.log(`Server listening on port ${port}`);
-});
+})
+
+registerRoutes(app);

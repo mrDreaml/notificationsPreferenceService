@@ -1,0 +1,10 @@
+POST http://localhost:3000/evaluate 
+Content-Type: application/json
+
+{
+     "userId": "user-1",
+     "notificationType": "marketing_email",
+     "channel": "email",
+     "region": "EU",
+     "datetime": "2026-05-21T21:30:00Z"
+   }
