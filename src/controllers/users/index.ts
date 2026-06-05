@@ -4,9 +4,9 @@ import type { UUID } from 'crypto';
 
 export const getUserPreferences = async (req: Request, res: Response) => {
     const userId = req.params.id as UUID; // TODO: add validation
-    const responseData = await usersService.getUserPreferences(userId);
+    const userPreferences = await usersService.getUserPreferences(userId);
 
-    res.json(responseData);
+    res.json(userPreferences);
 };
 
 export const updateUserPreferences = async (req: Request, res: Response) => {

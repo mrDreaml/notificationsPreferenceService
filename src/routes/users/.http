@@ -7,14 +7,14 @@ Content-Type: application/json
 
 {
     "quietHours": {
-        "start": "22:00",
-        "end": "08:00",
+        "startTime": "22:00:00",
+        "endTime": "08:00:00",
         "GMT_offset": 3
     },
     "notifications": [
         { "notificationType": "transactional_email", "channelType": "email", "allowed": false },
         { "notificationType": "marketing_email", "channelType": "email", "allowed": false },
-        { "notificationType": "transactions", "channelType": "push", "allowed": true },
-        { "notificationType": "transactional_email", "channelType": "telegram", "allowed": false }
+        { "notificationType": "transactions", "channelType": "push", "allowed": false },
+        { "notificationType": "transactional_email", "channelType": "telegram", "allowed": true }
     ]
 }

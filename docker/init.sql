@@ -2,7 +2,7 @@ CREATE TYPE NOTIFICATION_TYPE AS ENUM ('transactional_email', 'marketing_email',
 
 CREATE TYPE CHANNEL_TYPE AS ENUM ('email', 'sms', 'push', 'telegram');
 
-CREATE TYPE REGION_TYPE AS ENUM ('EU', 'US', 'UK', 'CA');
+CREATE TYPE REGION_TYPE AS ENUM ('EU', 'US', 'UK', 'CA', 'RU');
 
 CREATE TABLE default_notification_preferences (
     id SERIAL PRIMARY KEY,
@@ -14,6 +14,12 @@ CREATE TABLE default_notification_preferences (
         channel_type
     )
 );
+
+INSERT INTO default_notification_preferences (notification_type, channel_type, allowed) VALUES
+    ('transactional_email', 'email', TRUE),
+    ('marketing_email', 'email', TRUE),
+    ('transactions', 'push', TRUE),
+    ('transactional_email', 'telegram', FALSE);
 
 CREATE TABLE individual_notification_preferences (
     id SERIAL PRIMARY KEY,
@@ -41,8 +47,16 @@ CREATE TABLE global_notification_policies (
     )
 );
 
+INSERT INTO global_notification_policies (notification_type, channel_type, region_type, allowed) VALUES
+    ('transactional_email', 'email', 'EU', FALSE),
+    ('marketing_email', 'email', 'US', FALSE),
+    ('transactions', 'push', 'UK', FALSE),
+    ('transactional_email', 'telegram', 'CA', FALSE),
+    ('transactions', 'push', 'RU', TRUE);
+
 CREATE TABLE quiet_hours (
     user_id UUID PRIMARY KEY,
     start_time TIME NOT NULL,
-    end_time TIME NOT NULL
+    end_time TIME NOT NULL,
+    GMT_offset INTEGER NOT NULL
 );
