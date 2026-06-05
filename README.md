@@ -1,4 +1,72 @@
-Тестовое задание: Notification Preferences Service
+# Тестовое задание: Notification Preferences Service
+
+### Подготовка
+
+```bash
+npm install
+cp .env.test .env
+```
+
+Переменные окружения:
+
+| Файл        | Назначение          |
+| ----------- | ------------------- |
+| `.env`      | dev / prod локально |
+| `.env.test` | тесты (`npm test`)  |
+
+### Dev
+
+```bash
+docker compose up --build
+```
+
+Адрес: `http://localhost:3000`
+
+**Вариант 2 — app локально, postgres в Docker:**
+
+### Prod
+
+```bash
+docker compose up -d postgres
+
+docker build --target production -t notification-preferences-service .
+docker run --rm -p 3000:3000 \
+  -e DATABASE_URL=postgresql://postgres:postgres@host.docker.internal:5432/notification_preferences \
+  notification-preferences-service
+```
+
+### Test
+
+Integration-тесты подключаются к PostgreSQL на `localhost:5432`.
+
+```bash
+docker compose up -d postgres
+npm test
+```
+
+Watch-режим:
+
+```bash
+docker compose up -d postgres
+npm run test:watch
+```
+
+Схема и seed-данные создаются из `docker/init.sql` при **первом** запуске контейнера postgres. Если нужно пересоздать БД:
+
+```bash
+docker compose down -v
+docker compose up -d postgres
+```
+
+### Полезные команды (линтеры и проверка типов)
+
+```bash
+npm run typecheck
+npm run lint
+npm run lint:fix
+```
+
+## ТЗ:
 
 Стек: TypeScript, Node.js, PostgreSQL  
 Ориентир по времени: 6–8 часов (можно делать частями)
