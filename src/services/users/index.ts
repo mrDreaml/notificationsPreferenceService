@@ -1,19 +1,30 @@
-export const getUserPreferences = () => {
-    return {
-        "quietHours": {
-            "start": "22:00",
-            "end": "08:00",
-            "GMT_offset": 3
-        },
-        "notifications": [
-            { "notificationType": "transactional_email", "channel": "email", "enabled": true },
-            { "notificationType": "marketing_email", "channel": "email", "enabled": false },
-            { "notificationType": "transactions", "channel": "push", "enabled": true },
-            { "notificationType": "transactional_email", "channel": "telegram", "enabled": false },
-        ]
+import type { UUID } from 'crypto';
+import * as usersModel from '../../models/users/index.ts';
+import type { NotificationType, ChannelType } from '../../config/db.types.ts';
+
+export const getUserPreferences = async (userId: UUID) => {
+    const notifications = await usersModel.getIndividualNotificationPrefereances(userId);
+
+    return { notifications };
+};
+
+type UpdateUserPreferencesParams = {
+    userId: UUID;
+    payload: {
+        notifications: {
+            notificationType: NotificationType;
+            channelType: ChannelType;
+            allowed: boolean;
+        }[];
     };
 };
 
-export const updateUserPreferences = () => {
-    return true;
+export const updateUserPreferences = async ({
+    userId,
+    payload: { notifications }
+}: UpdateUserPreferencesParams) => {
+    await usersModel.setIndividualNotificationPrefereances({
+        userId,
+        notifications,
+    });
 };

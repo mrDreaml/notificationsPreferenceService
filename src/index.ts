@@ -1,5 +1,6 @@
 import express from 'express';
 import registerRoutes from './routes/index.ts';
+import './config/db.ts';
 
 const app = express();
 const port = Number(process.env.PORT ?? 3000);

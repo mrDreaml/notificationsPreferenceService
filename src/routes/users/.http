@@ -1,8 +1,8 @@
-GET http://localhost:3000/users/1/preferences
+GET http://localhost:3000/users/123e4567-e89b-12d3-a456-426614174000/preferences
 
 ###
 
-POST http://localhost:3000/users/1/preferences
+POST http://localhost:3000/users/123e4567-e89b-12d3-a456-426614174000/preferences
 Content-Type: application/json
 
 {
@@ -12,9 +12,9 @@ Content-Type: application/json
         "GMT_offset": 3
     },
     "notifications": [
-        { "notificationType": "transactional_email", "channel": "email", "enabled": true },
-        { "notificationType": "marketing_email", "channel": "email", "enabled": false },
-        { "notificationType": "transactions", "channel": "push", "enabled": true },
-        { "notificationType": "transactional_email", "channel": "telegram", "enabled": false },
+        { "notificationType": "transactional_email", "channelType": "email", "allowed": false },
+        { "notificationType": "marketing_email", "channelType": "email", "allowed": false },
+        { "notificationType": "transactions", "channelType": "push", "allowed": true },
+        { "notificationType": "transactional_email", "channelType": "telegram", "allowed": false }
     ]
 }
