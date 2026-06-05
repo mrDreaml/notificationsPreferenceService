@@ -2,8 +2,7 @@ node_modules/
 dist/
 .eslintcache
 .env
-*.log
-coverage/
+*.logcoverage/
 .nyc_output/
 .DS_Store
-.env
+

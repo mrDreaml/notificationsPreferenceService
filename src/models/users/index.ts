@@ -50,8 +50,13 @@ export const setIndividualNotificationPrefereances = async ({ userId, notificati
 export const getQuietHours = async (userId: UUID) => {
     const sql = `SELECT * FROM quiet_hours WHERE user_id = $1`;
     const { rows } = await pool.query(sql, [userId]);
-    const { user_id: _, ...quietHours } = rows[0] ?? {};
-    return quietHours ?? null;
+
+    if (!rows[0]) {
+        return null;
+    }
+
+    const { user_id: _, ...quietHours } = rows[0];
+    return quietHours;
 };
 
 type SetQuietHoursParams = {

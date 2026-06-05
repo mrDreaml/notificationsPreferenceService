@@ -10,8 +10,8 @@
     "typecheck": "tsc --noEmit",
     "lint": "eslint src",
     "lint:fix": "eslint src --fix",
-    "test": "vitest run",
-    "test:watch": "vitest"
+    "test": "node --env-file=.env.test ./node_modules/vitest/vitest.mjs run --mode test",
+    "test:watch": "node --env-file=.env.test ./node_modules/vitest/vitest.mjs --mode test"
   },
   "engines": {
     "node": ">=20"
